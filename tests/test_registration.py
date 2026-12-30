@@ -39,10 +39,12 @@ class TestRegistration:
         driver.find_element(*PASSWORD_INPUT).send_keys(DEFAULT_PASSWORD)
         driver.find_element(*SUBMIT_PASSWORD_INPUT).send_keys(DEFAULT_PASSWORD)
         wait.until(EC.element_to_be_clickable(CREATE_ACCOUNT_BUTTON)).click()
-        wait.until(EC.visibility_of_element_located(USER_AVATAR))
 
+        assert (
+            wait.until(EC.visibility_of_element_located(USER_AVATAR)).is_displayed()
+            == True
+        )
         assert driver.find_element(*HOME_SEARCH_INPUT).is_displayed() == True
-        assert driver.find_element(*USER_AVATAR).is_displayed() == True
         assert driver.find_element(*USER_NAME).text.rstrip(".") == "User"
 
     def test_registration_with_invalid_email(self, driver):
@@ -55,7 +57,11 @@ class TestRegistration:
         driver.find_element(*PASSWORD_INPUT).send_keys(DEFAULT_PASSWORD)
         driver.find_element(*SUBMIT_PASSWORD_INPUT).send_keys(DEFAULT_PASSWORD)
         wait.until(EC.element_to_be_clickable(CREATE_ACCOUNT_BUTTON)).click()
-        wait.until(EC.visibility_of_element_located(ERROR_MESSAGE))
+
+        assert (
+            wait.until(EC.visibility_of_element_located(ERROR_MESSAGE)).text
+            == "Ошибка"
+        )
 
         error_fields = driver.find_elements(*ERROR_FIELDS)
         error_border_colors = [
@@ -64,7 +70,6 @@ class TestRegistration:
 
         assert len(error_fields) == 3
         assert error_border_colors == [ERROR_BORDER_COLOR] * 3
-        assert driver.find_element(*ERROR_MESSAGE).text == "Ошибка"
 
     def test_registration_existing_user(self, driver, logged_out_user):
         wait = WebDriverWait(driver, WAIT_TIMEOUT)
@@ -78,7 +83,11 @@ class TestRegistration:
         driver.find_element(*PASSWORD_INPUT).send_keys(logged_out_user["password"])
         driver.find_element(*SUBMIT_PASSWORD_INPUT).send_keys(logged_out_user["password"])
         wait.until(EC.element_to_be_clickable(CREATE_ACCOUNT_BUTTON)).click()
-        wait.until(EC.visibility_of_element_located(ERROR_MESSAGE))
+
+        assert (
+            wait.until(EC.visibility_of_element_located(ERROR_MESSAGE)).text
+            == "Ошибка"
+        )
 
         error_fields = driver.find_elements(*ERROR_FIELDS)
         error_border_colors = [
@@ -87,4 +96,3 @@ class TestRegistration:
 
         assert len(error_fields) == 3
         assert error_border_colors == [ERROR_BORDER_COLOR] * 3
-        assert driver.find_element(*ERROR_MESSAGE).text == "Ошибка"

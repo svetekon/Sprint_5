@@ -16,8 +16,11 @@ class TestLogout:
 
         driver.get(BASE_URL)
         wait.until(EC.element_to_be_clickable(LOGOUT_BUTTON)).click()
-        wait.until(EC.visibility_of_element_located(LOGIN_SIGNUP_BUTTON))
 
+        assert (
+            wait.until(EC.visibility_of_element_located(LOGIN_SIGNUP_BUTTON))
+            .is_displayed()
+            == True
+        )
         assert driver.find_elements(*USER_AVATAR) == []
         assert driver.find_elements(*USER_NAME) == []
-        assert driver.find_element(*LOGIN_SIGNUP_BUTTON).is_displayed() == True

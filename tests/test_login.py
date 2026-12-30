@@ -22,8 +22,10 @@ class TestLogin:
         )
         driver.find_element(*PASSWORD_INPUT).send_keys(logged_out_user["password"])
         wait.until(EC.element_to_be_clickable(LOGIN_BUTTON)).click()
-        wait.until(EC.visibility_of_element_located(USER_AVATAR))
 
+        assert (
+            wait.until(EC.visibility_of_element_located(USER_AVATAR)).is_displayed()
+            == True
+        )
         assert driver.find_element(*HOME_SEARCH_INPUT).is_displayed() == True
-        assert driver.find_element(*USER_AVATAR).is_displayed() == True
         assert driver.find_element(*USER_NAME).text.rstrip(".") == "User"

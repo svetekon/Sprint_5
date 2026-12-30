@@ -28,12 +28,16 @@ class TestCreateListing:
 
         driver.get(BASE_URL)
         wait.until(EC.element_to_be_clickable(PLACE_AD_BUTTON)).click()
-        wait.until(EC.visibility_of_element_located(AUTH_REQUIRED_MODAL_TITLE))
 
-        modal_title = driver.find_element(*AUTH_REQUIRED_MODAL_TITLE)
-
-        assert modal_title.is_displayed() == True
-        assert modal_title.text == AUTH_REQUIRED_MESSAGE
+        assert (
+            wait.until(EC.visibility_of_element_located(AUTH_REQUIRED_MODAL_TITLE))
+            .is_displayed()
+            == True
+        )
+        assert (
+            driver.find_element(*AUTH_REQUIRED_MODAL_TITLE).text
+            == AUTH_REQUIRED_MESSAGE
+        )
 
     def test_create_listing_authorized(self, driver, registered_user):
         wait = WebDriverWait(driver, WAIT_TIMEOUT)
@@ -54,14 +58,15 @@ class TestCreateListing:
         wait.until(EC.element_to_be_clickable(PUBLISH_BUTTON)).click()
         wait.until(EC.url_to_be(BASE_URL))
         wait.until(EC.element_to_be_clickable(USER_AVATAR)).click()
-        wait.until(EC.visibility_of_element_located(MY_LISTINGS_TITLE))
-        wait.until(
-            lambda d: listing_name
-            in [title.text for title in d.find_elements(*MY_LISTING_TITLES)]
+
+        assert (
+            wait.until(EC.visibility_of_element_located(MY_LISTINGS_TITLE))
+            .is_displayed()
+            == True
         )
-
-        listing_titles = [
-            title.text for title in driver.find_elements(*MY_LISTING_TITLES)
-        ]
-
-        assert listing_titles == [listing_name]
+        assert wait.until(
+            lambda d: [
+                title.text for title in d.find_elements(*MY_LISTING_TITLES)
+            ]
+            == [listing_name]
+        )
